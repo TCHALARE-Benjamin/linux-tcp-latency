@@ -1,0 +1,45 @@
+Linux 7.0.0-43-generic (wolf-Dell-G15-5510) 	11/30/2026 	_x86_64_	(12 CPU)
+
+10:21:33 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:34 PM  1000    206950      0.00      0.00  sockperf
+10:21:34 PM  1000    207159      0.00      0.00  sockperf
+
+10:21:34 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:35 PM  1000    206950    106.00      2.00  sockperf
+10:21:35 PM  1000    207159      0.00     75.00  sockperf
+
+10:21:35 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:36 PM  1000    206950   4868.00      5.00  sockperf
+10:21:36 PM  1000    207159      0.00   2192.00  sockperf
+
+10:21:36 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:37 PM  1000    206950   4834.00      5.00  sockperf
+10:21:37 PM  1000    207159      0.00    292.00  sockperf
+
+10:21:37 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:38 PM  1000    206950   4702.00      7.00  sockperf
+10:21:38 PM  1000    207159      0.00    152.00  sockperf
+
+10:21:38 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:39 PM  1000    206950   4765.00      2.00  sockperf
+10:21:39 PM  1000    207159      0.00    934.00  sockperf
+
+10:21:39 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:40 PM  1000    206950   4870.00      0.00  sockperf
+10:21:40 PM  1000    207159      0.00    227.00  sockperf
+
+10:21:40 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:41 PM  1000    206950   4858.00      5.00  sockperf
+10:21:41 PM  1000    207159      0.00   2201.00  sockperf
+
+10:21:41 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:42 PM  1000    206950   4938.00     28.00  sockperf
+10:21:42 PM  1000    207159      0.00   4076.00  sockperf
+
+10:21:42 PM   UID       PID   cswch/s nvcswch/s  Command
+10:21:43 PM  1000    206950   4996.00      0.00  sockperf
+10:21:43 PM  1000    207159      0.00   4998.00  sockperf
+
+Average:      UID       PID   cswch/s nvcswch/s  Command
+Average:     1000    206950   3893.70      5.40  sockperf
+Average:     1000    207159      0.00   1514.70  sockperf
