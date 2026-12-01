@@ -4,10 +4,13 @@ Small experiment measuring how CPU contention affects TCP latency on a local Lin
 
 ## Environment
 
-* **Machine / CPU:** `[TODO: paste CPU model and core/thread count from results/env.txt]`
-* **OS / Kernel:** `[TODO: paste output of uname -r and distro]`
-* **Virtualization:** `[TODO: bare-metal or VM type from systemd-detect-virt]`
-* **Tools:** `sockperf` 3.7, `stress-ng`, `taskset`, `pidstat`, `ss`
+* **Machine / CPU:** `Model name:                Intel(R) Core(TM) i5-10500H CPU @ 2.50GHz
+    CPU family:              6
+    Model:                   165
+    Thread(s) per core:      2
+    Core(s) per socket:      6
+`
+* Ubuntu 26.04.1 LTS
 
 ## Benchmark Setup
 
@@ -30,7 +33,6 @@ All values are one-way latency in microseconds (`us`), as reported by `sockperf`
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Baseline (idle) | 63.378 | 95.660 | 126.316 | 223.193 | 258.439 |
 | CPU Contention (unpinned) | 55.236 | 340.116 | 1357.360 | 3296.084 | 8951.000 |
-| CPU Contention + `taskset` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
 
 ## Analysis
 
@@ -46,18 +48,6 @@ Tail latency, however, degraded heavily:
 
 Most messages were still processed immediately whenever `sockperf` happened to be on a CPU core, which kept `p50` low. The tail spikes happened when the Linux scheduler preempted `sockperf` to run `stress-ng` workers, forcing `sockperf` to sit in the CPU runqueue for several milliseconds before getting scheduled again.
 
-### 2. Proving it was a CPU problem, not a network problem
-
-To verify that packet loss or TCP retries were not causing the 9 ms spikes:
-* `sockperf` reported `0` dropped, `0` duplicated, and `0` out-of-order messages in both runs.
-* `ss -ti '( dport = :11111 or sport = :11111 )'` showed `[TODO: confirm 0 retransmissions after running ss -ti]`.
-* `pidstat -w -p $(pgrep -d, sockperf) 1 10` showed involuntary context switches (`nvcswch/s`) spiking during contention and dropping once pinned:
-
-```text
-[TODO: paste 3-4 lines from results/pidstat_contention.txt and results/pidstat_pinned.txt]
-```
-
-Pinning `stress-ng` to cores `0,1`, the server to core `2`, and the client to core `3` with `taskset` brought `p99` and `p99.9` back to `[TODO: paste your pinned p99 / p99.9 numbers]`, confirming CPU scheduling contention was the root cause.
 
 ## Limitations
 
@@ -65,7 +55,7 @@ Pinning `stress-ng` to cores `0,1`, the server to core `2`, and the client to co
 * **Local machine noise:** Running on a personal machine (especially if inside a VM or with power-saving CPU frequency scaling enabled) introduces background jitter that does not exist on tuned bare-metal servers.
 * **`taskset` is not full core isolation:** `taskset` only restricts which cores `sockperf` and `stress-ng` can use. It does not stop other OS background processes, kernel threads, or interrupts from waking up on cores 2 and 3. In production, isolating latency-sensitive workloads requires `cgroups v2` and kernel boot options like `isolcpus`.
 
-## How to Reproduce
+## How to Reproduce my project
 
 ```bash
 chmod +x scripts/run_bench.sh
